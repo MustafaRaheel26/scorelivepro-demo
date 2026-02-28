@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-edgy: 10px 10px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-edgy-hover: 5px 5px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-edgy-sm: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+@layer base {
+  body {
+    @apply bg-[#F5F5F5] text-black font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, .serif {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-edgy {
+    @apply px-6 py-3 bg-black text-white border-2 border-black font-bold uppercase tracking-widest transition-all duration-200 hover:bg-white hover:text-black hover:shadow-edgy active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-edgy-outline {
+    @apply px-6 py-3 bg-white text-black border-2 border-black font-bold uppercase tracking-widest transition-all duration-200 hover:bg-black hover:text-white hover:shadow-edgy active:translate-x-1 active:translate-y-1 active:shadow-none;
+  }
+
+  .card-edgy {
+    @apply bg-white border-2 border-black p-6 shadow-edgy transition-all duration-200;
+  }
+
+  .input-edgy {
+    @apply w-full px-4 py-2 border-2 border-black focus:outline-none focus:shadow-edgy-sm transition-all duration-200 font-mono text-sm;
+  }
+}
+
+/* Custom scrollbar for categories */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
